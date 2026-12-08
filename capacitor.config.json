@@ -1,0 +1,17 @@
+{
+  "appId": "com.favtokyo.favoripa",
+  "appName": "Favoripa",
+  "webDir": "www",
+  "server": {
+    "url": "https://favoripa.jp/",
+    "allowNavigation": [
+      "*"
+    ]
+  },
+  "ios": {
+    "appendUserAgent": "FavoripaApp/1.0",
+    "contentInset": "never",
+    "backgroundColor": "#0b030e",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}
