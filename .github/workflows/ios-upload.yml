@@ -74,7 +74,9 @@ jobs:
           fi
           echo "鍵の形は正しい"
 
-      - name: アーカイブ（署名は自動）
+      # 開発用の署名には登録した iPhone が要るので、アーカイブは署名せずに作り、
+      # 次のアップロードの段で配布用（App Store）の署名を Apple のクラウドの証明書で付ける
+      - name: アーカイブ（署名はアップロードの段で）
         run: |
           xcodebuild \
             -project ios/App/App.xcodeproj \
@@ -82,12 +84,10 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             archive
 
