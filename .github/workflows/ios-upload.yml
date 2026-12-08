@@ -3,10 +3,19 @@ name: iOSビルドしてApp Store Connectへ
 # 手で動かす: GitHub の Actions タブ → このワークフロー → Run workflow
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Mac の種類（混んでいるときは別のものを選ぶ）'
+        type: choice
+        options:
+          - macos-latest
+          - macos-15-intel
+          - macos-26
+        default: macos-latest
 
 jobs:
   build-upload:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 45
     env:
       TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
